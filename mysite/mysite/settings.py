@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "accounts",
 ]
 
 MIDDLEWARE = [
@@ -129,6 +130,13 @@ MAILERS = {
     },
 }
 
+# NEW ADDED:
+
+# debug tools?
 INTERNAL_IPS = [
     "127.0.0.1"
 ]
+
+# Log in / log out 
+LOGIN_REDIRECT_URL = "home"
+LOGOUT_REDIRECT_URL = "home"

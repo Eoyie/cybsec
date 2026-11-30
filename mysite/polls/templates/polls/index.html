@@ -1,20 +1,16 @@
-{% load static %}
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
-    <title>Index page</title>
-  </head>
-  <body>
-    {% if latest_question_list %}
+{% extends "base.html" %}
+
+{% block title %}Index page{% endblock %}
+
+{% block content %}
+  {% if latest_question_list %}
     <ul>
     {% for question in latest_question_list %}
       <li><a href="{% url 'polls:detail' question.id %}">{{ question.question_text }}</a></li>
     {% endfor %}
     </ul>
-    {% else %}
+  {% else %}
     <p>No polls are available.</p>
-    {% endif %}
-  </body>
-</html>
+  {% endif %}
+  <p><a href="{% url 'home' %}">Go Home</a></p>
+{% endblock %}
