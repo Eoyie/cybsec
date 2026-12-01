@@ -11,8 +11,10 @@ Cybsec course project based on Django polls tutorial app
 2. Run the following commands in your virtual enviroment
 
    ```
-   pip3 install -r requirements.txt
-   python3 manage.py migrate
+   pip3 install -r requirements.txt # in same directory as requirements.txt
+   ```
+   ```
+   python3 manage.py migrate         # in same directory as manage.py ...
    python3 manage.py createsuperuser
    ```
 3. Start the server
