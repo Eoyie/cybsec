@@ -5,7 +5,14 @@ from .models import Choice, Question, Vote
 
 class ChoiceInline(admin.TabularInline):
     model = Choice
-    extra = 3
+    extra = 0
+    list_display = ["choice_text", "question", "votes", "voters_list"]
+    readonly_fields = ["voters_list"]
+
+    @admin.display(description="Voters")
+    def voters_list(self, obj):
+        voter_usernames = Vote.objects.filter(choice=obj).values_list("voter__username", flat=True).distinct()
+        return ", ".join(voter_usernames) if voter_usernames else ""
 
 
 class QuestionAdmin(admin.ModelAdmin):
@@ -21,3 +28,4 @@ class QuestionAdmin(admin.ModelAdmin):
 
 admin.site.register(Question, QuestionAdmin)
 admin.site.register(Vote)
+admin.site.register(Choice)

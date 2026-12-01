@@ -4,7 +4,8 @@
 
 {% block content %}
   {% if user.is_authenticated %}
-    <p>Hi {{ user.username }}!</p>
+    <h1>Homepage</h1>
+    <p>Logged in as: {{ user.username }}</p>
     <p><a href="{% url 'polls:index' %}">See Polls</a></p>
     <p><a href="{% url 'password_change' %}">Password Change</a></p>
     <form action="{% url 'logout' %}" method="post">
@@ -12,7 +13,7 @@
       <button type="submit">Log Out</button>
     </form>
   {% else %}
-    <p>You are not logged in</p>
+    <h1>You are not logged in</h1>
     <a href="{% url 'login' %}">Log In</a>
   {% endif %}
 {% endblock %}

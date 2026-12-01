@@ -4,6 +4,7 @@
 
 {% block content %}
   <h1>{{ question.question_text }}</h1>
+  <p>Logged in as: {{ user.username }}</p>
 
   <ul>
   {% for choice in question.choice_set.all %}

@@ -3,6 +3,9 @@
 {% block title %}Index page{% endblock %}
 
 {% block content %}
+  <h1>Polls</h1>
+  <p>Logged in as: {{ user.username }}</p>
+  
   {% if latest_question_list %}
     <ul>
     {% for question in latest_question_list %}

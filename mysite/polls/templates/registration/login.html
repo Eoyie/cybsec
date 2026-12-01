@@ -7,6 +7,7 @@
   <form method="post">
     {% csrf_token %}
     {{ form }}
-    <button type="submit">Log In</button>
+    <p><button type="submit">Log In</button></p>
   </form>
+  <p><a href="{% url 'signup' %}">Don't have an account?</a></p>
 {% endblock %}
