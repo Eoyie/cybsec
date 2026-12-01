@@ -5,6 +5,11 @@
 {% block content %}
   <h1>Polls</h1>
   <p>Logged in as: {{ user.username }}</p>
+
+  <form action="{% url 'polls:index' %}" method="GET">
+    <input id="tag" type="text" name="tag" placeholder="Search by tag" value="{{ request.GET.tag }}">
+    <button type="submit">Submit</button>
+  </form>
   
   {% if latest_question_list %}
     <ul>
