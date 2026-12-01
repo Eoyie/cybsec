@@ -19,7 +19,7 @@ class IndexView(LoginRequiredMixin, generic.ListView):
         Return the last five published questions (not including those set to be
         published in the future).
         """
-        tag = self.request.GET.get('tag')
+        tag = self.request.GET.get("tag")
 
         if tag:
             return Question.objects.raw(f"SELECT * FROM polls_question WHERE pub_date <= datetime('now') AND tag = '{tag}'")
