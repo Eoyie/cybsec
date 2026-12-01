@@ -9,6 +9,10 @@ https://docs.djangoproject.com/en/6.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
+#FIX:
+# import os
+#
+# from dotenv import load_dotenv 
 
 from pathlib import Path
 
@@ -20,6 +24,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
+#FIX: (And commented-out imports)
+#     load_dotenv()
+#     SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
+#
+#     SESSION_COOKIE_SECURE = True
+#     CSRF_COOKIE_SECURE = True
+#
+
 SECRET_KEY = "django-insecure-8y%yx_ybswncwf*6oqm1(ktv_snl7ghl45+olutkn-62o^k3my"
 
 # SECURITY WARNING: don't run with debug turned on in production!
